@@ -346,20 +346,22 @@ server <- function(input, output, session) {
     withMathJax(
       div(class = "intro-wrap",
           wellPanel(
-            h3("What is a dissociation constant (K\u1d48)?"),
-            p("When a binding protein meets its target, the two stick together and come apart again.",
-              "The ", strong("dissociation constant, K\u1d48"), ", is a single number that describes how tightly they stick."),
-            div(class = "key-idea",
-                strong("Key idea: "),
-                "K\u1d48 is the concentration of binding protein at which ", strong("half"),
-                " of the available binding sites are occupied. It is measured in concentration units (here, µM).",
-                tags$br(),
-                strong("A lower K\u1d48 means tighter binding"),
-                ", because less protein is needed to fill half the sites."),
+            h3("What is a dissociation constant (", em("K", .noWS = "outside"), tags$sub("d", .noWS = "outside"), ")?"),
+            p("Protein–target binding is a reversible process in dynamic equilibrium. 
+              The protein and target collide and associate (", em("k", .noWS = "outside"), tags$sub("on", .noWS = "outside"), "), 
+              remain bound for a time, and then dissociate (", em("k", .noWS = "outside"), tags$sub("off", .noWS = "outside"), "). 
+              The ratio of these two rate constants,(", em("k", .noWS = "outside"), tags$sub("on", .noWS = "outside"), ") and (", em("k", .noWS = "outside"), tags$sub("off", .noWS = "outside"), ") defines the equilibrium dissociation constant."), 
+            div(class = "eq-box",
+                "$$K_d = \\frac{k_{off}\\,}{k_{on}}$$"), 
+             p("The ", em("K", .noWS = "outside"), tags$sub("d", .noWS = "outside"), " is a single value with units of concentration that quantifies binding affinity—specifically, 
+              the concentration at which 50% of the binding sites are occupied. 
+              Ideally, we want to find NIBs with a low ", em("K", .noWS = "outside"), tags$sub("d", .noWS = "outside"), ", 
+              as this represents a strong affinity driven by a relatively slow dissociation rate 
+              (", em("k", .noWS = "outside"), tags$sub("off", .noWS = "outside"), ") and/or a fast association rate (", em("k", .noWS = "outside"), tags$sub("on", .noWS = "outside"), ").",),
+             
             
-            h4("How is it calculated from an ELISA?"),
-            p("In an ELISA, the target is stuck to the bottom of a plate and the binding protein is added in a ",
-              strong("serial dilution"), ": the highest concentration goes in column 1, and each column to the right",
+            h4("How is ", em("K", .noWS = "outside"), tags$sub("d", .noWS = "outside"), " calculated from an ELISA?"),
+            p("In an ELISA, the target is stuck to the bottom of a plate and the protein (NIB) is added in a serial dilution. the highest concentration goes in column 1, and each column to the right",
               "has the previous concentration divided by a fixed fold-dilution. Bound protein is detected with an enzyme-linked",
               "reagent that produces colour, which the plate reader measures as ", strong("absorbance"),
               ". More bound protein gives more signal."),
